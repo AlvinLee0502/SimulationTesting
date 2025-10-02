@@ -1,0 +1,34 @@
+23:14:30 | Add | New Device
+23:14:58 | Add | New Device
+23:15:04 | ToggleStatus | Test-Device -> Online
+23:15:07 | ToggleStatus | Test-Device -> Offline
+23:15:08 | ToggleStatus | Test-Device -> Online
+23:15:13 | Delete | New Device
+23:15:16 | Simulator | Started simulator
+23:15:25 | Simulator | Device ESP32-01 went Offline (simulated)
+23:15:37 | Simulator | Device IR sensor went Offline (simulated)
+11:31:13 | Delete | ESP32-01
+11:31:18 | Delete | DHT11-Sensor
+11:31:18 | ToggleStatus | Test-Device -> Online
+11:31:19 | ToggleStatus | Test-Device -> Offline
+11:31:19 | ToggleStatus | Test-Device -> Online
+11:31:19 | ToggleStatus | Test-Device -> Offline
+11:31:20 | ToggleStatus | Test-Device -> Online
+11:31:20 | ToggleStatus | Test-Device -> Offline
+11:31:20 | ToggleStatus | Test-Device -> Online
+11:31:20 | ToggleStatus | Test-Device -> Offline
+11:31:20 | ToggleStatus | Test-Device -> Online
+11:31:21 | ToggleStatus | Test-Device -> Offline
+11:31:21 | ToggleStatus | Test-Device -> Online
+11:31:22 | Add | New Device
+11:31:32 | Add | New Device
+11:31:36 | Update | New Device
+11:31:41 | ToggleStatus | New Device -> Online
+11:31:43 | ToggleStatus | abc -> Online
+11:31:51 | Simulator | Started simulator
+18:50:07 | Add | New Device
+18:50:09 | Simulator | Started simulator
+18:50:13 | Simulator | Stopped simulator
+18:50:18 | Simulator | Started simulator
+18:50:20 | Simulator | Device ESP32-01 went Offline (simulated)
+18:50:23 | Simulator | Stopped simulator

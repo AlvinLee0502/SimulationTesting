@@ -1,0 +1,89 @@
+<Window x:Class="Vitalize.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Vitalize.Wpf"
+        mc:Ignorable="d"
+        Title="Vitalize - Device Manager" Height="540" Width="900">
+    <Window.DataContext>
+        <local:MainViewModel />
+    </Window.DataContext>
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: Devices & Controls -->
+        <StackPanel Grid.Column="0" Margin="8">
+            <TextBlock Text="Devices" FontSize="18" FontWeight="Bold" />
+            <ListBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" Height="260" Margin="0,8,0,8">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="8" Padding="8" Margin="4" BorderBrush="LightGray" BorderThickness="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding Type}" FontStyle="Italic" FontSize="11" />
+                                </StackPanel>
+                                <TextBlock Grid.Column="1" Text="{Binding Status}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,4">
+                <Button Content="Add" Command="{Binding AddDeviceCommand}" Width="80" Margin="0,0,8,0"/>
+                <Button Content="Edit" Command="{Binding EditDeviceCommand}" Width="80" Margin="0,0,8,0"/>
+                <Button Content="Delete" Command="{Binding DeleteDeviceCommand}" Width="80" Margin="0,0,8,0"/>
+                <Button Content="Toggle Status" Command="{Binding ToggleStatusCommand}" Width="110" />
+            </StackPanel>
+
+            <Separator Margin="0,12"/>
+
+            <TextBlock Text="Selected Device Details" FontWeight="Bold" />
+            <StackPanel Margin="0,6,0,0">
+                <TextBlock Text="Name:" FontWeight="SemiBold" />
+                <TextBox Text="{Binding SelectedDevice.Name, Mode=TwoWay}" />
+                <TextBlock Text="Type:" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                <TextBox Text="{Binding SelectedDevice.Type, Mode=TwoWay}" />
+                <TextBlock Text="Last Telemetry" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                <TextBlock Text="{Binding SelectedDevice.LastTelemetry}" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Right: Logs and Telemetry -->
+        <StackPanel Grid.Column="1" Margin="8">
+            <TextBlock Text="Activity Log" FontSize="18" FontWeight="Bold"/>
+            <ListBox ItemsSource="{Binding Logs}" Height="240" Margin="0,8,0,8">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Message}" TextWrapping="Wrap"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <Separator/>
+
+            <TextBlock Text="Live Telemetry (simulated)" FontWeight="Bold" Margin="0,8,0,4"/>
+            <ListBox ItemsSource="{Binding TelemetryLines}" Height="140">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button Content="Start Simulation" Command="{Binding StartSimulationCommand}" Width="140" Margin="0,0,8,0"/>
+                <Button Content="Stop Simulation" Command="{Binding StopSimulationCommand}" Width="140"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

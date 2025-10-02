@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "8e9Cr4wlQeA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\cylee\\Downloads\\Vitalize_WPF_Assessment_submission\\Vitalize_WPF_Assessment\\Vitalize.Wpf\\Vitalize.Wpf.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\cylee\\.nuget\\packages\\communitytoolkit.mvvm\\8.0.0\\communitytoolkit.mvvm.8.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
